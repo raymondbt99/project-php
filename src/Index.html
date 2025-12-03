@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Foodcourt SPA</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand" onclick="routerNavigate('home')">Foodcourt</div>
+  <nav class="nav">
+    <button onclick="routerNavigate('home')">Home</button>
+    <button onclick="routerNavigate('tenants')">Tenants</button>
+    <button onclick="routerNavigate('orders')">Riwayat</button>
+    <button id="cartBtnTop" onclick="openCartSidebar()">Keranjang (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<main id="app">
+  <!-- HOME -->
+  <section id="page-home" class="page">
+    <div class="hero">
+      <h1>Selamat datang di Foodcourt</h1>
+      <p>Pilih tenant favorit dan pesan makanan dengan cepat.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="routerNavigate('tenants')">Lihat Tenant</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENANTS LIST -->
+  <section id="page-tenants" class="page hidden">
+    <h2>Tenant</h2>
+    <div class="tab-container">
+      <button class="tab-btn active" data-filter="open" id="tabOpen">Buka Sekarang (<span id="open-count">0</span>)</button>
+      <button class="tab-btn" data-filter="all" id="tabAll">Semua Tenant (<span id="all-count">0</span>)</button>
+    </div>
+    <div id="tenant-list" class="tenant-list grid"></div>
+  </section>
+
+  <!-- TENANT DETAIL & MENU -->
+  <section id="page-tenant-detail" class="page hidden">
+    <button class="btn-link" onclick="routerNavigate('tenants')">&larr; Kembali</button>
+    <div id="tenant-detail" class="tenant-detail"></div>
+
+    <div class="filter-row">
+      <label for="menuFilter">Filter kategori:</label>
+      <select id="menuFilter" onchange="applyMenuFilter()">
+        <option value="all">Semua</option>
+        <option value="makanan">Makanan</option>
+        <option value="minuman">Minuman</option>
+        <option value="snack">Snack</option>
+        <option value="dessert">Dessert</option>
+      </select>
+    </div>
+
+    <div id="menu-list" class="menu-list grid"></div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section id="page-checkout" class="page hidden">
+    <button class="btn-link" onclick="routerNavigate('tenants')">&larr; Kembali ke Tenant</button>
+    <h2>Checkout</h2>
+    <form id="checkoutForm" class="card form">
+      <label for="customerName">Nama Pemesan *</label>
+      <input type="text" id="customerName" required />
+
+      <label for="tableNumber">Nomor Meja *</label>
+      <input type="text" id="tableNumber" required />
+
+      <label for="orderNotes">Catatan Pesanan (Opsional)</label>
+      <textarea id="orderNotes" placeholder="Tambahkan catatan khusus untuk pesanan"></textarea>
+
+      <div class="order-summary">
+        <h3>Ringkasan Pesanan</h3>
+        <div id="checkoutItems"></div>
+        <div class="total-row">
+          <strong>Total:</strong>
+          <span id="checkoutTotal">Rp 0</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Konfirmasi Pesanan</button>
+    </form>
+  </section>
+
+  <!-- ORDER HISTORY -->
+  <section id="page-orders" class="page hidden">
+    <h2>Riwayat Pesanan</h2>
+    <div id="order-history" class="order-history"></div>
+  </section>
+</main>
+
+<!-- CART SIDEBAR -->
+<div id="cartSidebar" class="cart-sidebar hidden">
+  <header>
+    <h3>Keranjang</h3>
+    <button onclick="closeCartSidebar()">✕</button>
+  </header>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div class="cart-footer">
+    <div class="total-row">
+      <strong>Total:</strong>
+      <span id="cartTotal">Rp 0</span>
+    </div>
+    <button id="sidebarCheckoutBtn" class="btn-primary" onclick="routerNavigate('checkout')">
+      Checkout
+    </button>
+  </div>
+</div>
+
+<div id="overlay" class="overlay hidden" onclick="closeCartSidebar()"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

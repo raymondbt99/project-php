@@ -1,0 +1,147 @@
+
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #FFDFBA 0%, #F4A261 100%);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      padding: 20px 40px;
+      background-color: rgba(255 255 255 / 0.85);
+      backdrop-filter: saturate(180%) blur(10px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .header-logo {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+    h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #2C3E50;
+      margin: 0;
+      user-select: none;
+    }
+
+    .cart-container {
+      font-size: 1.5rem;
+      color: #2C3E50;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cart-count {
+      background: #e76f51;
+      border-radius: 50%;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    /* Tenant Grid */
+    main {
+      flex-grow: 1;
+      width: 100%;
+      max-width: 1200px;
+      padding: 40px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      user-select: none;
+    }
+
+    .tenant-card {
+      background: rgba(255 255 255 / 0.9);
+      border-radius: 16px;
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.08),
+        0 6px 20px rgba(0, 0, 0, 0.05);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .tenant-card:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.15),
+        0 14px 35px rgba(0, 0, 0, 0.1);
+    }
+    .tenant-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      background: #f0f0f0;
+    }
+    .tenant-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #264653;
+    }
+    .tenant-status {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #6c757d;
+      padding: 4px 12px;
+      border-radius: 12px;
+      user-select: none;
+      background-color: #d1d5db; /* default gray */
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .tenant-status.open {
+      background-color: #2a9d8f;
+      color: white;
+    }
+    .tenant-status.closed {
+      background-color: #e76f51;
+      color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.4rem;
+      }
+      .tenant-card {
+        padding: 15px;
+      }
+      .tenant-image {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 10px;
+      }
+    }
+ 
